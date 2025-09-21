@@ -1,0 +1,64 @@
+.Hero_section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 70vh;
+    flex-wrap: wrap;
+    overflow: hidden;
+    color: white;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular',
+        'Lucida Grande', 'Lucida Sans Unicode',
+        Geneva, Verdana, sans-serif;
+}
+
+/* Video should stay behind text */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    /* video behind everything */
+}
+
+/* Optional overlay to darken video for readability */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+/* Text content */
+.hero-content {
+    position: relative;
+    /* stay above video & overlay */
+    z-index: 1;
+    font-size: 70px;
+    animation: Appear 3s ease-in-out;
+}
+
+@keyframes Appear {
+    from {
+        font-size: 50px;
+        opacity: 0.3;
+        transform: translateY(20px);
+    }
+
+    to {
+        font-size: 70px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+    .hero-content {
+        font-size: 40px;
+    }
+}
